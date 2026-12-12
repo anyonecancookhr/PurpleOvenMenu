@@ -1,52 +1,57 @@
-# PurpleOvenMenu
+Purple Oven Website: Quick-Reference Cheat Sheet
 
-Purple Oven Web App - Menu Editing Guide
+Here is a complete summary of where to go and what to change for everyday updates—Google Sheets inventory, menu prices, products, menu images, and basic rules.
 
-This guide explains how to update the product menu in the index.html file. The menu data is stored in a JavaScript structure, allowing you to easily add categories, subcategories, and individual items.
+1. Updating Google Sheets (Daily Inventory / Sold-Out Items)
 
-Purple Oven App: Maintenance Guide
+You do not need to touch the website code or re-publish the sheet. Changes go live automatically in 1–5 minutes.
 
-This guide explains how to easily update the prices and images in your Purple Oven web application. All of these changes happen within the index.html file.
+To block an item for Auto-Pay on a specific date:
 
-PART 1: Updating Prices
+Open your Google Sheet → Inventory tab.
 
-All the items and their prices are stored in JavaScript arrays inside the <script> tag, starting around line 170.
+Column A (Date): Double-click to pick the customer's Pick-Up Date from the pop-up calendar.
 
-1. Standard Menu Items
+Column B (Product Name): Choose the item from the dropdown.
 
-Look for the const purpleOvenMenuData = [ section. This contains the categories (Cakes, Bars, Cookies, etc.).
+Column C (Status): Select Confirm First.
 
-To change a price:
+To re-open an item: Change Column C back to Available, or delete the row.
 
-Search (Ctrl+F or Cmd+F) for the name of the item, e.g., "Classic Sans Rival".
+To add a new product to the dropdown: Add its exact name to the Menu List tab (Column A), then in the Inventory tab check Data > Data validation on Column B so the range includes your new row.
 
-You will see a line like this:
-{ name: "Classic Sans Rival - whole", price: 1230 }
+2. Updating Prices in index.html
 
-Simply change the number next to price:. Do not add commas or currency symbols.
+All items and their prices are stored in JavaScript arrays inside the <script> tag of index.html. Open index.html in a code/text editor (Notepad++, VS Code, etc.) and press Ctrl+F (Cmd+F on Mac).
 
-Correct: price: 1300
+Standard Menu Items
+
+Look for const purpleOvenMenuData = [ (contains Cakes, Bars, Cookies, etc.).
+
+Search for the item name, e.g., "Classic Sans Rival".
+
+Change the number next to price:. Do not add commas or currency symbols:
+
+Correct: { name: "Classic Sans Rival - whole", price: 1300 },
 
 Incorrect: price: "1,300" or price: ₱1300
 
-2. Assorted Boxes (Base Price)
+Assorted Boxes (Base Price)
 
-Inside purpleOvenMenuData, assorted boxes have an extra type attribute.
-Example:
+Inside purpleOvenMenuData, assorted boxes have an extra type attribute:
+
 { name: "Assorted Little Cakes/Pies - box of 6", price: 1320, type: "assorted_box_6" }
 
-Change the price: 1320 to update the base/minimum price of the box.
 
-3. Items inside Assorted Dropdowns (Assorted Pools)
+Change price: 1320 to update the base/minimum price of the box.
 
-The individual items inside the assorted dropdowns get their prices from two specific lists located right above purpleOvenMenuData:
+Items Inside Assorted Dropdowns (Assorted Pools)
+
+The individual items inside the assorted dropdowns get their prices from two lists right above purpleOvenMenuData:
 
 const assortedPool = [...] (For Little Cakes & Pies)
 
 const cookiePool = [...] (For Cookies)
-
-To update pool prices:
-Find the pool and change the price number.
 
 const assortedPool = [
     { name: "Little Carrot Cake", price: 220 }, // Change 220 to your new price
@@ -54,44 +59,34 @@ const assortedPool = [
 ];
 
 
-PART 2: Updating Menu Images
+3. Adding or Hiding a Product in index.html
 
-The app currently displays a gallery of menu images when the user clicks "See Our Menu".
+Hide temporarily: Put // at the very start of the item's line:
 
-How the current setup works
+// { name: "Merry Cherry Torte - whole", price: 1350 },
 
-If you scroll down to the function renderMenu() (around line 348), you will see this line of code:
+
+Add a new item: Copy an existing line inside the right category in purpleOvenMenuData, paste it below, and change the name and price. (Keep a comma , at the end of every line except the last one in that list).
+
+4. Updating Menu Images ("See Our Menu")
+
+The app displays a gallery of menu images when customers click See Our Menu. Inside function renderMenu() (around line 348), you will see:
 
 const menuFiles = Array.from({ length: 10 }, (_, i) => `PO_Menu-images-${i}.jpg`);
 
 
-This automatically looks for 10 images named sequentially in the same folder as your website:
+This automatically looks for 10 images named sequentially in the same folder as your website: PO_Menu-images-0.jpg through PO_Menu-images-9.jpg.
 
-PO_Menu-images-0.jpg
-
-PO_Menu-images-1.jpg
-...all the way to PO_Menu-images-9.jpg.
-
-Option A: The Easiest Way (Replace the files)
-
-If you want to update the menu images without touching the code:
+Option A (Easiest — Replace the files):
 
 Save your new menu images as .jpg.
 
 Name them exactly PO_Menu-images-0.jpg, PO_Menu-images-1.jpg, etc.
 
-Upload and replace the old files in your web hosting folder.
+Upload and replace the old files in your web hosting / GitHub folder.
 
-Option B: Change the code for new filenames
-
-If you have new images with different names (e.g., menu_page1.png, menu_page2.png), you can change the code to explicitly list your new files.
-
-Change this:
-
-const menuFiles = Array.from({ length: 10 }, (_, i) => `PO_Menu-images-${i}.jpg`);
-
-
-To a manual list like this:
+Option B (List custom filenames in the code):
+Change the menuFiles line to a manual list (put quotes around each filename and separate them with commas):
 
 const menuFiles = [
     "menu_page1.png",
@@ -100,12 +95,22 @@ const menuFiles = [
 ];
 
 
-(Make sure to put quotes around each filename and separate them with a comma).
+5. Changing Quick Rules in index.html
 
-💡 Important Tips for Coding:
+Daily 2:00 PM Cut-Off: Search for hkTime.getHours() >= 14 (2 places: inside initDatePicker and submitOrder). Change 14 to another 24-hour number (e.g., 15 for 3 PM, 12 for noon).
 
-Always keep a backup of index.html before making changes. If you accidentally delete a comma or a bracket }, the menu might stop loading.
+60-Day Advance Limit: Inside initDatePicker, change + 60 in hkTime.getDate() + 60 to however many days ahead you want to allow.
 
-No Commas in Prices: Javascript needs raw numbers for math (e.g., 1200 not 1,200).
+Restricted Products (Rule 1): Search for RULE 1: RESTRICTED PRODUCTS and add || name.includes("Product Name").
 
-Clear your Cache: After updating the code or images, remember to clear your browser cache (or open an Incognito window) to see the changes applied immediately.
+Per-Product Bulk Limits (Rule 2): Search for productAutoConfirmLimits and change the number next to any product name (e.g., "Classic Sans Rival - whole": 3,).
+
+Bank Account Name: Search for Anyone Can Cook Inc to update the BDO account name.
+
+💡 Important Tips for Coding & Updating
+
+Always keep a backup of index.html before making changes. If you accidentally delete a comma , or a bracket }, the menu might stop loading.
+
+No Commas in Prices: JavaScript needs raw numbers for math (e.g., 1200, not 1,200).
+
+Save, Upload & Clear Cache: After editing index.html or images, save and re-upload to GitHub, then hard-refresh your browser (Ctrl+Shift+R on Windows / Cmd+Shift+R on Mac) or open an Incognito window to see the changes immediately.

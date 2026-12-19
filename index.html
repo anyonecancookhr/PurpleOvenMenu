@@ -485,7 +485,7 @@
                                     <label><input type="radio" name="orderType" value="Pick Up" checked class="h-5 w-5 text-purple-600"> Pick Up</label>
                                     ${isDeliveryEnabled ? `
                                     <label><input type="radio" name="orderType" value="Delivery" class="h-5 w-5 text-purple-600"> Delivery</label>
-                                    ` : `<span class="text-xs text-gray-500 font-medium self-center">(Our assisted delivery services are fully booked for the season. We shall be ready to assist you in January 2027.)</span>`}
+                                    <p class="text-[11px] text-gray-500 mt-1 ml-1">* Our assisted delivery services are fully booked for the season. We shall be ready to assist you in January 2027.</p>`}
                                 </div>
                                 <select id="pickupSelect" name="pickupLocation" required class="w-full p-3 border rounded-lg"><option value="" disabled selected>Select branch...</option>${pickUpLocations.map(l => `<option value="${l}">${l}</option>`).join('')}</select>
                                 <div id="deliveryFields" class="hidden space-y-2">

@@ -485,6 +485,1702 @@
                                     <label><input type="radio" name="orderType" value="Pick Up" checked class="h-5 w-5 text-purple-600"> Pick Up</label>
                                     ${isDeliveryEnabled ? `
                                     <label><input type="radio" name="orderType" value="Delivery" class="h-5 w-5 text-purple-600"> Delivery</label>
+                                    ` : `<span class="text-xs text-gray-500 font-medium self-center">* Our assisted delivery services are fully booked for the season. We shall be ready to assist you in January 2027.</span>`}
+                                </div>
+                                <select id="pickupSelect" name="pickupLocation" required class="w-full p-3 border rounded-lg"><option value="" disabled selected>Select branch...</option>${pickUpLocations.map(l => `<option value="${l}">${l}</option>`).join('')}</select>
+                                <div id="deliveryFields" class="hidden space-y-2">
+                                    <select id="deliveryCity" name="deliveryCity" class="w-full p-3 border rounded-lg">
+                                        <option value="" disabled selected>Select city...</option>
+                                        <option value="Caloocan">Caloocan</option>
+                                        <option value="Las Piñas">Las Piñas</option>
+                                        <option value="Makati">Makati</option>
+                                        <option value="Malabon">Malabon</option>
+                                        <option value="Mandaluyong">Mandaluyong</option>
+                                        <option value="Manila">Manila</option>
+                                        <option value="Marikina">Marikina</option>
+                                        <option value="Muntinlupa">Muntinlupa</option>
+                                        <option value="Navotas">Navotas</option>
+                                        <option value="Parañaque">Parañaque</option>
+                                        <option value="Pasay">Pasay</option>
+                                        <option value="Pasig">Pasig</option>
+                                        <option value="Pateros">Pateros</option>
+                                        <option value="Quezon City">Quezon City</option>
+                                        <option value="San Juan">San Juan</option>
+                                        <option value="Taguig">Taguig</option>
+                                        <option value="Valenzuela">Valenzuela</option>
+                                    </select>
+                                    <input type="text" id="deliveryInput" name="deliveryAddress" placeholder="Address *" class="w-full p-3 border rounded-lg">
+                                    <input type="text" id="landmarkInput" name="landmark" placeholder="Nearest Landmark" class="w-full p-3 border rounded-lg">
+                                </div>
+                                <div class="form-grid items-start">
+                                    <div>
+                                        <input type="text" id="datePicker" name="orderDate" placeholder="Date *" required class="w-full p-3 border rounded-lg bg-white">
+                                        <p class="text-[11px] text-gray-500 mt-1.5 ml-1 leading-tight">* Blocked dates indicate store holidays or fully booked slots.</p>
+                                    </div>
+                                    <div>
+                                        <select name="orderTime" id="timeSelect" required class="w-full p-3 border rounded-lg bg-white">
+                                            <option value="" disabled selected>Time...</option>
+                                            <option value="9 AM">9 AM</option>
+                                            <option value="10 AM">10 AM</option>
+                                            <option value="11 AM">11 AM</option>
+                                            <option value="12 PM">12 PM</option>
+                                            <option value="1 PM">1 PM</option>
+                                            <option value="2 PM">2 PM</option>
+                                            <option value="3 PM">3 PM</option>
+                                            <option value="4 PM">4 PM</option>
+                                            <option value="5 PM">5 PM</option>
+                                            <option value="6 PM">6 PM</option>
+                                            <option value="7 PM">7 PM</option>
+                                        </select>
+                                        <p id="eveTimeNotice" class="hidden text-[11px] text-purple-700 font-medium mt-1.5 ml-1 leading-tight">* Latest pick-up/delivery time on Dec 24 & Dec 31 is 4:00 PM.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div id="giftContainer" class="hidden notice-box p-4">
+                                <label class="flex items-center gap-2 font-bold"><input type="checkbox" id="giftToggle" name="isGift" class="h-5 w-5"> Is this a gift?</label>
+                                <div id="giftFields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                                    <input type="text" name="recipientName" placeholder="Recipient Name" class="p-2 border rounded">
+                                    <input type="tel" name="recipientMobile" placeholder="Recipient Mobile" class="p-2 border rounded">
+                                    <textarea name="dedication" placeholder="Dedication (Max 180 chars)" maxlength="180" rows="2" class="sm:col-span-2 p-2 border rounded"></textarea>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h3 class="font-bold border-b pb-2 mb-4">Select Items</h3>
+                                <div id="itemSelection"></div>
+                            </div>
+
+                            <div class="fixed bottom-0 left-0 w-full bg-white border-t border-gray-200 p-4 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] z-10 flex justify-between items-center sm:hidden">
+                                <div>
+                                    <p class="text-xs text-gray-500">Total Amount</p>
+                                    <p class="font-bold text-xl text-purple-oven" id="mobileTotal">₱ 0.00</p>
+                                </div>
+                                <button type="submit" id="mobileSubmitBtn" class="bg-purple-oven text-white font-bold py-2 px-6 rounded-full">Submit</button>
+                            </div>
+
+                            <div class="hidden sm:flex justify-between items-center bg-gray-50 p-6 rounded-xl border border-gray-200 mt-6">
+                                <div>
+                                    <p class="text-sm text-gray-500 uppercase tracking-wide font-bold">Total Amount</p>
+                                    <p class="text-3xl font-bold text-purple-oven" id="desktopTotal">₱ 0.00</p>
+                                </div>
+                                <button type="submit" id="submitBtn" class="py-3 px-10 bg-purple-oven text-white font-bold text-xl rounded-full hover:bg-indigo-800 transition shadow-lg">Submit Order</button>
+                            </div>
+                            
+                            <div class="h-20 sm:hidden"></div>
+                        </div>
+                    </form>
+                </div>
+                
+                <div id="loadingOverlay" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center">
+                    <div class="bg-white p-8 rounded-2xl flex flex-col items-center">
+                        <div class="spinner border-purple-600 border-t-transparent w-10 h-10 mb-4"></div>
+                        <p class="font-bold" id="loadingText">Checking Availability...</p>
+                        <p class="text-xs text-gray-500 mt-2">Please wait.</p>
+                    </div>
+                </div>
+            `;
+
+            initFormEvents();
+        }
+
+        function updateTimeSlots() {
+            const timeSelect = document.getElementById('timeSelect');
+            const datePickerInput = document.getElementById('datePicker');
+            const eveNotice = document.getElementById('eveTimeNotice');
+            if (!timeSelect) return;
+
+            const selectedDateStr = datePickerInput ? datePickerInput.value : '';
+            const isEve = isEveEarlyCloseDate(selectedDateStr);
+            const activeSlots = isEve ? eveTimeSlots : timeSlots;
+
+            if (eveNotice) {
+                eveNotice.classList.toggle('hidden', !isEve);
+            }
+
+            const currentVal = timeSelect.value;
+            let optionsHtml = `<option value="" disabled ${currentVal && activeSlots.includes(currentVal) ? '' : 'selected'}>Time...</option>`;
+            activeSlots.forEach(t => {
+                optionsHtml += `<option value="${t}" ${currentVal === t ? 'selected' : ''}>${t}</option>`;
+            });
+            timeSelect.innerHTML = optionsHtml;
+            
+            if (currentVal && !activeSlots.includes(currentVal)) {
+                timeSelect.value = "";
+            }
+        }
+
+        function initFormEvents() {
+            const form = document.getElementById('orderForm');
+            const pickup = document.getElementById('pickupSelect');
+            const deliveryFields = document.getElementById('deliveryFields');
+            const deliveryCity = document.getElementById('deliveryCity');
+            const deliveryInput = document.getElementById('deliveryInput');
+            const giftContainer = document.getElementById('giftContainer');
+            const giftToggle = document.getElementById('giftToggle');
+            const giftFields = document.getElementById('giftFields');
+            const timeSelect = document.getElementById('timeSelect');
+
+            pickup.addEventListener('change', updateTimeSlots);
+            if (timeSelect) {
+                timeSelect.addEventListener('focus', updateTimeSlots);
+            }
+
+            // --- Delivery Logic ---
+            form.querySelectorAll('input[name="orderType"]').forEach(r => {
+                r.onchange = (e) => {
+                    const isD = e.target.value === 'Delivery';
+                    pickup.classList.toggle('hidden', isD);
+                    deliveryFields.classList.toggle('hidden', !isD);
+                    giftContainer.classList.toggle('hidden', !isD);
+                    
+                    pickup.required = !isD;
+                    deliveryInput.required = isD;
+                    deliveryCity.required = isD;
+
+                    if (!isD) {
+                        giftToggle.checked = false;
+                        giftFields.classList.add('hidden');
+                    }
+
+                    updateTimeSlots();
+                    initDatePicker();
+                    
+                    const datePickerInput = document.getElementById('datePicker');
+                    if (isD && datePickerInput.value.includes('-05-10') && datePickerInput._flatpickr) {
+                        datePickerInput._flatpickr.clear();
+                        updateTimeSlots();
+                        renderMenuHTML("");
+                        calculateTotal();
+                    }
+                };
+            });
+            giftToggle.onchange = (e) => giftFields.classList.toggle('hidden', !e.target.checked);
+            
+            const mobileBtn = document.getElementById('mobileSubmitBtn');
+            if (mobileBtn) {
+                mobileBtn.onclick = (e) => {
+                    if(form.reportValidity()) form.dispatchEvent(new Event('submit'));
+                };
+            }
+
+            updateTimeSlots();
+            renderMenuHTML("");
+            initDatePicker();
+            form.onsubmit = submitOrder;
+        }
+
+        function renderMenuHTML(selectedDateStr = "") {
+            const isHolidayOffer = isHolidayLimitedOfferDate(selectedDateStr);
+            
+            const openCategories = new Set();
+            const openSubCategories = new Set();
+            document.querySelectorAll('#itemSelection > div > details[open] h3').forEach(h => openCategories.add(h.innerText.trim()));
+            document.querySelectorAll('#itemSelection details.group\\/sub[open] h4').forEach(h => openSubCategories.add(h.innerText.trim()));
+
+            let menuHtml = '';
+            purpleOvenMenuData.forEach((cat, ci) => {
+                const isCatOpen = openCategories.has(cat.category) ? 'open' : '';
+                menuHtml += `<div class="mb-4 border border-gray-200 rounded-lg overflow-hidden">
+                    <details class="group" ${isCatOpen}>
+                        <summary class="flex justify-between items-center cursor-pointer p-4 bg-gray-50 hover:bg-purple-50 transition-colors">
+                            <h3 class="text-lg font-bold text-purple-oven">${cat.category}</h3>
+                            <span class="summary-icon text-purple-oven transform transition-transform duration-300">▼</span>
+                        </summary>
+                        <div class="p-4 bg-white border-t border-gray-100 space-y-3">`;
+
+                if (cat.category === "Bread and Pastries") {
+                    menuHtml += `<div class="text-sm text-gray-600 italic bg-gray-50 p-3 rounded-md border border-gray-200 mb-4 flex items-start gap-2">
+                        <span class="text-gray-500 mt-0.5 font-bold">*</span>
+                        <span>Orders of 6 to 7 pieces will be packed in a box.</span>
+                    </div>`;
+                }
+
+                cat.subCategories.forEach((sub, si) => {
+                    let itemsToRender = sub.items;
+                    let holidayBannerHtml = '';
+
+                    if (sub.name === "Little Cakes and Pies" && isHolidayOffer) {
+                        itemsToRender = holidayLittleCakesItems;
+                        holidayBannerHtml = `
+                            <div class="text-xs text-purple-800 bg-purple-50 p-3 rounded-md border border-purple-200 my-2">
+                                <strong>Holiday Menu Notice (Dec 19 – Dec 31):</strong> Little Carrot Cake, Chocolate Lava Cake, and Little Pecan Pie are available exclusively in <strong>boxes of 6</strong>. Little Banoffee Pie, Little Apple Crumb Pie, and Assorted Boxes are temporarily unavailable during these dates.
+                            </div>
+                        `;
+                    }
+
+                    const renderItems = (items) => items.map((item, ii) => {
+                        const id = `item_${ci}_${si}_${ii}`;
+                        const isAssorted = !!item.type && item.type.startsWith("assorted");
+                        const itemName = item.name;
+                        const itemPrice = item.price || 0;
+                        
+                        let extraHtml = '';
+                        
+                        if (isAssorted) {
+                            let pool = item.type.includes("cookie") ? cookiePool : assortedPool;
+                            let reqCount = item.type.includes("8") ? 8 : 6;
+
+                            let selectOptions = pool.map(opt => 
+                                `<option value="${opt.name}|${opt.price}">${opt.name} (₱${opt.price})</option>`
+                            ).join('');
+
+                            let dropdowns = '';
+                            for(let k=1; k<=reqCount; k++) {
+                                dropdowns += `
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <span class="text-xs text-gray-500 w-4">${k}.</span>
+                                        <select class="assorted-select w-full p-1 border rounded text-xs bg-white" data-parent="${id}" data-count="${reqCount}" data-type="${item.type}">
+                                            <option value="" disabled selected>Select item...</option>
+                                            ${selectOptions}
+                                        </select>
+                                    </div>
+                                `;
+                            }
+
+                            let msgText = item.type.includes("cookie") ? `0 / ${reqCount} Selected` : `Current Value: ₱0`;
+                            let maxMsg = item.type.includes("cookie") ? `Select ${reqCount} Cookies` : `Select ${reqCount} Items`;
+
+                            extraHtml = `
+                                <div id="assorted-container-${id}" class="hidden ml-8 mt-2 p-3 bg-purple-50 rounded-lg border border-purple-100">
+                                    <p class="text-xs font-bold text-gray-600 mb-2">${maxMsg}</p>
+                                    ${dropdowns}
+                                    <p id="assorted-msg-${id}" class="text-xs font-bold text-gray-500 mt-2 text-right">${msgText}</p>
+                                </div>
+                            `;
+                        }
+
+                        return `
+                        <div class="py-3 border-b border-gray-100 last:border-0 hover:bg-gray-50 transition-colors">
+                            <div class="grid grid-cols-[24px_1fr_auto_60px] gap-3 items-center">
+                                <input type="checkbox" id="${id}" name="orderItem" value="${itemName}" data-price="${itemPrice}"
+                                    data-is-assorted="${isAssorted}" data-assorted-type="${item.type || ''}" data-count="${isAssorted ? (item.type.includes("8") ? 8 : 6) : 0}"
+                                    data-category="${cat.category}" data-subcategory="${sub.name}"
+                                    class="w-5 h-5 text-purple-600 rounded focus:ring-purple-500 cursor-pointer border-gray-300 item-checkbox">
+                                
+                                <label for="${id}" class="text-sm text-gray-700 font-medium cursor-pointer select-none">
+                                    ${itemName}
+                                </label>
+
+                                <span id="price-display-${id}" class="text-sm text-gray-600 font-medium">₱${itemPrice.toLocaleString()}</span>
+                                
+                                <input type="number" id="qty_${id}" name="itemQty" min="1" placeholder="0" disabled
+                                    class="w-full text-center border border-gray-300 rounded-md py-1 text-sm focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 disabled:bg-gray-100 disabled:text-gray-400 item-qty">
+                            </div>
+                            ${extraHtml}
+                        </div>`;
+                    }).join('');
+
+                    if (sub.name) {
+                        const isSubOpen = openSubCategories.has(sub.name) ? 'open' : '';
+                        menuHtml += `
+                        <details class="group/sub mb-2 last:mb-0 bg-white border border-gray-200 rounded-lg overflow-hidden" ${isSubOpen}>
+                            <summary class="flex items-center cursor-pointer p-3 bg-gray-50/50 hover:bg-gray-100 transition-colors select-none">
+                                <svg class="w-4 h-4 text-gray-400 mr-2 transform group-open/sub:rotate-90 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                                <h4 class="text-sm font-bold text-gray-700">${sub.name}</h4>
+                            </summary>
+                            <div class="px-3 pb-2 pt-0 border-t border-gray-100">
+                                ${holidayBannerHtml}
+                                ${renderItems(itemsToRender)}
+                            </div>
+                        </details>`;
+                    } else {
+                        menuHtml += `<div class="bg-white rounded-lg border border-gray-200 p-2">${renderItems(itemsToRender)}</div>`;
+                    }
+                });
+                menuHtml += `</div></details></div>`;
+            });
+            document.getElementById('itemSelection').innerHTML = menuHtml;
+
+            document.querySelectorAll('.item-checkbox').forEach(cb => {
+                cb.addEventListener('change', (e) => {
+                    const id = e.target.id;
+                    const qtyInput = document.getElementById(`qty_${id}`);
+                    const isAssorted = e.target.dataset.isAssorted === "true";
+                    
+                    qtyInput.disabled = !e.target.checked;
+                    
+                    if(e.target.checked) {
+                        qtyInput.value = 1; 
+                        if(!isAssorted) qtyInput.focus();
+                    } else {
+                        qtyInput.value = '';
+                    }
+
+                    if (isAssorted) {
+                        const container = document.getElementById(`assorted-container-${id}`);
+                        if(e.target.checked) container.classList.remove('hidden');
+                        else container.classList.add('hidden');
+                    }
+                    
+                    calculateTotal();
+                });
+            });
+
+            document.querySelectorAll('.assorted-select').forEach(sel => {
+                sel.addEventListener('change', (e) => {
+                    const parentId = e.target.dataset.parent;
+                    validateAssorted(parentId);
+                    calculateTotal();
+                });
+            });
+
+            document.querySelectorAll('.item-qty').forEach(input => {
+                input.addEventListener('input', calculateTotal);
+            });
+        }
+
+        function validateAssorted(id) {
+            const container = document.getElementById(`assorted-container-${id}`);
+            const msg = document.getElementById(`assorted-msg-${id}`);
+            const cb = document.getElementById(id);
+            const priceDisplay = document.getElementById(`price-display-${id}`);
+            const selects = container.querySelectorAll('select');
+            
+            if(!selects.length) return true;
+
+            const reqCount = parseInt(selects[0].dataset.count);
+            const type = selects[0].dataset.type;
+            const basePrice = parseFloat(cb.dataset.price) || 0;
+            
+            let currentTotal = 0;
+            let filledCount = 0;
+
+            selects.forEach(s => {
+                if(s.value) {
+                    const parts = s.value.split('|');
+                    currentTotal += parseInt(parts[1]);
+                    filledCount++;
+                }
+            });
+
+            let dynamicPrice = Math.max(basePrice, currentTotal);
+            priceDisplay.innerText = `₱${dynamicPrice.toLocaleString()}`;
+
+            if (type.includes("cookie")) {
+                msg.innerText = `${filledCount} / ${reqCount} Selected`;
+            } else {
+                msg.innerText = `Current Value: ₱${currentTotal.toLocaleString()}`;
+            }
+
+            if (filledCount === reqCount) {
+                msg.classList.remove('text-red-600', 'text-gray-500');
+                msg.classList.add('text-green-600');
+                return true;
+            } else {
+                msg.classList.remove('text-green-600', 'text-red-600');
+                msg.classList.add('text-gray-500');
+                return false;
+            }
+        }
+
+        const calculateTotal = () => {
+            let total = 0;
+            document.querySelectorAll('.item-checkbox:checked').forEach(cb => {
+                let price = parseFloat(cb.dataset.price) || 0;
+                const qtyInput = document.getElementById(`qty_${cb.id}`);
+                const qty = parseInt(qtyInput.value) || 0;
+
+                if (cb.dataset.isAssorted === "true") {
+                    const id = cb.id;
+                    const container = document.getElementById(`assorted-container-${id}`);
+                    const selects = container.querySelectorAll('select');
+                    let assortedTotal = 0;
+                    selects.forEach(s => {
+                        if(s.value) assortedTotal += parseFloat(s.value.split('|')[1]);
+                    });
+                    
+                    price = Math.max(price, assortedTotal);
+                }
+
+                total += price * qty;
+            });
+            state.totalAmount = total;
+            const formatted = `₱ ${total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            if(document.getElementById('mobileTotal')) document.getElementById('mobileTotal').innerText = formatted;
+            if(document.getElementById('desktopTotal')) document.getElementById('desktopTotal').innerText = formatted;
+        };
+
+        function getEaster(year) {
+            const a = year % 19;
+            const b = Math.floor(year / 100);
+            const c = year % 100;
+            const d = Math.floor(b / 4);
+            const e = b % 4;
+            const f = Math.floor((b + 8) / 25);
+            const g = Math.floor((b - f + 1) / 3);
+            const h = (19 * a + b - d - g + 15) % 30;
+            const i = Math.floor(c / 4);
+            const k = c % 4;
+            const l = (32 + 2 * e + 2 * i - h - k) % 7;
+            const m = Math.floor((a + 11 * h + 22 * l) / 451);
+            const month = Math.floor((h + l - 7 * m + 114) / 31) - 1;
+            const day = ((h + l - 7 * m + 114) % 31) + 1;
+            return new Date(year, month, day);
+        }
+
+        function isClosedDay(date) {
+            const m = date.getMonth();
+            const d = date.getDate();
+            const y = date.getFullYear();
+
+            if ((m === 11 && d === 25) || (m === 0 && d === 1)) return true;
+            
+            const easter = getEaster(y);
+            const maundyThursday = new Date(easter); maundyThursday.setDate(easter.getDate() - 3);
+            const goodFriday = new Date(easter); goodFriday.setDate(easter.getDate() - 2);
+            
+            if (date.toDateString() === maundyThursday.toDateString() ||
+                date.toDateString() === goodFriday.toDateString()) {
+                return true;
+            }
+
+            return false;
+        }
+
+        function isDateDisabled(date, hkTime, orderType) {
+            // 1. Closed Store Holidays (Dec 25, Jan 1, Maundy Thursday, Good Friday)
+            if (isClosedDay(date)) return true;
+            
+            // 2. Christmas Eve (Dec 24): Automatically blocks out if ordered on Dec 23 at or after 12:00 PM (noon)
+            if (date.getMonth() === 11 && date.getDate() === 24) {
+                if (hkTime.getMonth() === 11 && hkTime.getDate() === 23 && hkTime.getHours() >= 12) return true;
+                if (hkTime.getMonth() === 11 && hkTime.getDate() >= 24) return true;
+            }
+
+            // 3. New Year's Eve (Dec 31): Automatically blocks out if ordered on Dec 30 at or after 12:00 PM (noon)
+            if (date.getMonth() === 11 && date.getDate() === 31) {
+                if (hkTime.getMonth() === 11 && hkTime.getDate() === 30 && hkTime.getHours() >= 12) return true;
+                if (hkTime.getMonth() === 11 && hkTime.getDate() >= 31) return true;
+            }
+
+            // 4. Mother's Day (May 10) Delivery Restriction
+            if (orderType === 'Delivery' && date.getMonth() === 4 && date.getDate() === 10) {
+                return true;
+            }
+
+            return false;
+        }
+
+        function initDatePicker() {
+            const hkTime = getPhilippineNow();
+            
+            const orderTypeInput = document.querySelector('input[name="orderType"]:checked');
+            const orderType = orderTypeInput ? orderTypeInput.value : 'Pick Up';
+            
+            let pTime = new Date(hkTime);
+
+            const isTodayClosed = isClosedDay(pTime);
+            const noticeEl = document.getElementById('holidayNotice');
+            if (noticeEl) noticeEl.classList.toggle('hidden', !isTodayClosed);
+
+            while (isClosedDay(pTime)) {
+                pTime.setDate(pTime.getDate() + 1);
+                pTime.setHours(9, 0, 0, 0); 
+            }
+
+            // Start from tomorrow (base minimum lead time)
+            let minDateObj = new Date(pTime.getFullYear(), pTime.getMonth(), pTime.getDate() + 1);
+            
+            // Advance past any disabled/closed dates first
+            while (isDateDisabled(minDateObj, hkTime, orderType)) {
+                minDateObj.setDate(minDateObj.getDate() + 1);
+            }
+
+            // If ordered AT OR AFTER 2:00 PM (14:00), skip one additional open business day
+            if (hkTime.getHours() >= 14) {
+                minDateObj.setDate(minDateObj.getDate() + 1);
+                while (isDateDisabled(minDateObj, hkTime, orderType)) {
+                    minDateObj.setDate(minDateObj.getDate() + 1);
+                }
+            }
+
+            const minYear = minDateObj.getFullYear();
+            const minMonth = String(minDateObj.getMonth() + 1).padStart(2, '0');
+            const minDay = String(minDateObj.getDate()).padStart(2, '0');
+            const minDateStr = `${minYear}-${minMonth}-${minDay}`;
+
+            // Limit selectable order dates to 60 days ahead from today (PH Time)
+            const maxDateObj = new Date(hkTime.getFullYear(), hkTime.getMonth(), hkTime.getDate() + 60);
+            const maxYear = maxDateObj.getFullYear();
+            const maxMonth = String(maxDateObj.getMonth() + 1).padStart(2, '0');
+            const maxDay = String(maxDateObj.getDate()).padStart(2, '0');
+            const maxDateStr = `${maxYear}-${maxMonth}-${maxDay}`;
+
+            let previousHolidayState = isHolidayLimitedOfferDate(document.getElementById('datePicker').value);
+
+            flatpickr("#datePicker", { 
+                minDate: minDateStr, 
+                maxDate: maxDateStr,
+                dateFormat: "Y-m-d",
+                disable: [
+                    function(date) {
+                        return isDateDisabled(date, hkTime, orderType);
+                    }
+                ],
+                onChange: function(selectedDates, dateStr) {
+                    updateTimeSlots();
+                    const currentHolidayState = isHolidayLimitedOfferDate(dateStr);
+                    if (currentHolidayState !== previousHolidayState) {
+                        previousHolidayState = currentHolidayState;
+                        renderMenuHTML(dateStr);
+                        calculateTotal();
+                    }
+                }
+            });
+        }
+
+        // --- RULE 5: PHILIPPINE MOBILE NUMBER CHECK ---
+        function isPhilippineNumber(mobile) {
+            if (!mobile) return false;
+            const cleaned = mobile.replace(/[\s\-\(\)]/g, '');
+            return /^(09\d{9}|\+?639\d{9})$/.test(cleaned);
+        }
+
+        // --- RULE 6: GOOGLE SHEET LIVE INVENTORY CHECK ---
+        function normalizeSheetDate(raw) {
+            if (!raw) return '';
+            const clean = raw.trim();
+            if (/^\d{4}-\d{1,2}-\d{1,2}$/.test(clean)) {
+                const [y, m, d] = clean.split('-');
+                return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
+            }
+            const slashMatch = clean.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+            if (slashMatch) {
+                const p1 = parseInt(slashMatch[1], 10);
+                const p2 = parseInt(slashMatch[2], 10);
+                const y = slashMatch[3];
+                if (p1 > 12) {
+                    return `${y}-${String(p2).padStart(2, '0')}-${String(p1).padStart(2, '0')}`;
+                }
+                return `${y}-${String(p1).padStart(2, '0')}-${String(p2).padStart(2, '0')}`;
+            }
+            const parsed = new Date(clean);
+            if (!isNaN(parsed.getTime())) {
+                return `${parsed.getFullYear()}-${String(parsed.getMonth() + 1).padStart(2, '0')}-${String(parsed.getDate()).padStart(2, '0')}`;
+            }
+            return clean;
+        }
+
+        function parseCSVLine(line) {
+            const result = [];
+            let current = '';
+            let inQuotes = false;
+            for (let i = 0; i < line.length; i++) {
+                const char = line[i];
+                if (char === '"') {
+                    inQuotes = !inQuotes;
+                } else if (char === ',' && !inQuotes) {
+                    result.push(current.trim());
+                    current = '';
+                } else {
+                    current += char;
+                }
+            }
+            result.push(current.trim());
+            return result;
+        }
+
+        async function checkGoogleSheetStock(orderDateStr, orderedProductNames) {
+            if (!INVENTORY_SHEET_CSV_URL || INVENTORY_SHEET_CSV_URL.trim() === "") {
+                return false;
+            }
+            try {
+                const response = await fetch(INVENTORY_SHEET_CSV_URL, { cache: 'no-store' });
+                if (!response.ok) return false;
+                const csvText = await response.text();
+                const lines = csvText.split(/\r?\n/).filter(l => l.trim() !== "");
+
+                const normalizedOrdered = orderedProductNames.map(n => n.toLowerCase().trim());
+
+                for (let i = 1; i < lines.length; i++) {
+                    const cols = parseCSVLine(lines[i]);
+                    if (cols.length < 3) continue;
+                    const rowDate = normalizeSheetDate(cols[0]);
+                    const rowProduct = (cols[1] || '').toLowerCase().trim();
+                    const rowStatus = (cols[2] || '').toLowerCase().trim();
+
+                    if (rowDate === orderDateStr) {
+                        const isMatchedProduct = normalizedOrdered.some(prod =>
+                            prod === rowProduct || prod.includes(rowProduct) || rowProduct.includes(prod)
+                        );
+                        if (isMatchedProduct && (rowStatus === 'confirm first' || rowStatus === '0' || rowStatus === 'fully booked' || rowStatus === 'sold out')) {
+                            return true;
+                        }
+                    }
+                }
+            } catch (err) {
+                console.warn("Google Sheet inventory check skipped due to network/CORS:", err);
+            }
+            return false;
+        }
+
+        // --- ORDER SUBMISSION & ROUTING ENGINE ---
+        async function submitOrder(e) {
+            e.preventDefault();
+            if (state.isSubmitting) return;
+
+            const form = e.target;
+            const formData = new FormData(form);
+            const checkedItems = document.querySelectorAll('.item-checkbox:checked');
+
+            if (checkedItems.length === 0) {
+                alert("Please select at least one item to order.");
+                return;
+            }
+
+            let itemsSummary = [];
+            let orderedProductNames = [];
+            let totalAmount = 0;
+            let validationError = false;
+
+            // --- RULE 2: PER-PRODUCT MAXIMUM QUANTITY FOR AUTO CONFIRM ---
+            const productAutoConfirmLimits = {
+                // Cakes with Nutty Layers (Max 3)
+                "Classic Sans Rival - whole": 3,
+                "Dark Mocha Sans Rival - whole": 3,
+                "White Chocolate Sans Rival - whole": 3,
+                "Lemon Torte - whole": 3,
+                "Mango Walnut Torte - whole": 3,
+                "Merry Cherry Torte - whole": 3,
+                "Rustic Chocolate Torte - whole": 3,
+                // Cheesecakes (Max 3)
+                "Blueberry Cheesecake - whole": 3,
+                "New York Cheesecake - whole": 3,
+                "Oreo Cheesecake - whole": 3,
+                // Chocolate Cakes (Max 3)
+                "Chocolate Campfire - whole": 3,
+                "Chocolate Dome Cake - whole": 3,
+                "Classic Chocolate Cake - whole": 3,
+                "Grandma’s Chocolate Cake - whole": 3,
+                // Light Cakes (Max 2)
+                "Chocolate Honeycomb Crunch Cake - whole": 2,
+                "Honeycomb Crunch Cake - whole": 2,
+                "Pistachio Stardust - whole": 2,
+                "Strawberry Kisses - whole": 2,
+                // Little Cakes and Pies - Individual pc (Max 12)
+                "Little Carrot Cake - pc": 12,
+                "Chocolate Lava Cake - pc": 12,
+                "Little Apple Crumb Pie - pc": 12,
+                "Little Banoffee Pie - pc": 12,
+                "Little Pecan Pie - pc": 12,
+                // Little Cakes and Pies - Set of 6 (Max 2 sets)
+                "Little Carrot Cake - box of 6": 2,
+                "Chocolate Lava Cake - box of 6": 2,
+                "Little Pecan Pie - box of 6": 2,
+                "Assorted Little Cakes/Pies - box of 6": 2,
+                // Tub Cakes (Max 2)
+                "Strawberries and Cream - whole": 2,
+                "Tiramisu - whole": 2,
+                // Pies (Max 2)
+                "Apple Crumb Pie - whole": 2,
+                "Banoffee Pie - whole": 2,
+                // Bars - Half (Max 10 boxes)
+                "Chocolate Revel Bars Half - 16pc": 10,
+                "Double Chocolate Brownies Half - 16pc": 10,
+                "Food for the Gods Half - 16pc": 10,
+                "Fudge Brownies Half - 16pc": 10,
+                "Lemon Bars Half - 16pc": 10,
+                "Mango Bars Half - 16pc": 10,
+                // Bars - Whole (Max 3 boxes)
+                "Chocolate Revel Bars Whole - 32pc": 3,
+                "Double Chocolate Brownies Whole - 32pc": 3,
+                "Food for the Gods Whole - 32pc": 3,
+                "Fudge Brownies Whole - 32pc": 3,
+                "Lemon Bars Whole - 32pc": 3,
+                "Mango Bars Whole - 32pc": 3,
+                // Cookies (Max 10 boxes for Crinkles; Max 18 pc per flavor; Max 2 assorted boxes)
+                "Chocolate Crinkles - box of 12": 10,
+                "Chocolate Dipped Cookie - pc": 18,
+                "Chocolate Macadamia Cookie - pc": 18,
+                "Double Chocolate Chip Cookie - pc": 18,
+                "Oatmeal Raisin Cookie - pc": 18,
+                "Reese's Peanut Butter Chip Cookie - pc": 18,
+                "White Chocolate Cashew Cookie - pc": 18,
+                "White Chunk Chocolate Cookie - pc": 18,
+                "Assorted Cookies - box of 6": 2,
+                "Assorted Cookies - box of 8": 2,
+                // Loaves (Max 6 for Banana/Carrot/Choco Banana; Max 3 for Orange Almond/Pistachio Lime)
+                "Banana Loaf - loaf": 6,
+                "Carrot Walnut Loaf - loaf": 6,
+                "Chocolate Banana Walnut Loaf - loaf": 6,
+                "Orange Almond Loaf - loaf": 3,
+                "Pistachio Lime Loaf - loaf": 3,
+                // Snack Packs (Max 10)
+                "Chocolate Carousel - pack": 10,
+                "Purple Crumble - pack": 10,
+                // Reusable Bags (Max 25 per size)
+                "Large Bag - pc": 25,
+                "Small Bag - pc": 25,
+                // Others (Max 2)
+                "Caramel Sauce": 2
+            };
+
+            // Routing Rule Counters
+            let hasRestrictedProduct = false;
+            let productQtyTotals = {};
+
+            checkedItems.forEach(cb => {
+                if (validationError) return;
+
+                const name = cb.value;
+                const cat = cb.dataset.category;
+                let price = parseFloat(cb.dataset.price) || 0;
+                const qty = parseInt(document.getElementById(`qty_${cb.id}`).value) || 0;
+
+                if (qty <= 0) {
+                    alert(`Please enter a valid quantity for ${name}.`);
+                    validationError = true;
+                    return;
+                }
+
+                orderedProductNames.push(name);
+                productQtyTotals[name] = (productQtyTotals[name] || 0) + qty;
+
+                // --- RULE 1: RESTRICTED PRODUCTS ---
+                if (
+                    name.includes("Strawberry Kisses") ||
+                    name.includes("Strawberries and Cream") ||
+                    name.includes("Banoffee Pie") ||
+                    name.includes("Little Banoffee Pie") ||
+                    name.includes("Apple Crumb Pie") ||
+                    name.includes("Little Apple Crumb Pie") ||
+                    name.includes("Mango Walnut Torte") ||
+                    cat === "Bread and Pastries"
+                ) {
+                    hasRestrictedProduct = true;
+                }
+
+                let details = '';
+                
+                if (cb.dataset.isAssorted === "true") {
+                    if (!validateAssorted(cb.id)) {
+                        alert(`Please complete all selections for ${name}.`);
+                        validationError = true;
+                        return;
+                    }
+                    const container = document.getElementById(`assorted-container-${cb.id}`);
+                    const selects = container.querySelectorAll('select');
+                    let selectedNames = [];
+                    let assortedTotal = 0;
+
+                    selects.forEach(s => {
+                        const parts = s.value.split('|');
+                        selectedNames.push(parts[0]);
+                        assortedTotal += parseFloat(parts[1]);
+                        orderedProductNames.push(parts[0]);
+                        
+                        // Also count individual piece selections inside assorted boxes toward their per-piece limit
+                        const pieceKey = `${parts[0]} - pc`;
+                        productQtyTotals[pieceKey] = (productQtyTotals[pieceKey] || 0) + qty;
+
+                        if (
+                            parts[0].includes("Little Banoffee Pie") ||
+                            parts[0].includes("Little Apple Crumb Pie")
+                        ) {
+                            hasRestrictedProduct = true;
+                        }
+                    });
+                    
+                    price = Math.max(price, assortedTotal);
+                    details = `\n   [Contents: ${selectedNames.join(', ')}]`;
+                }
+
+                const lineTotal = price * qty;
+                totalAmount += lineTotal;
+                itemsSummary.push(`• ${qty}x ${name} (₱${lineTotal.toLocaleString()})${details}`);
+            });
+
+            if (validationError) return;
+
+            // --- RULE 3: LEAD TIME CHECK (2:00 PM PH TIME CUT-OFF) ---
+            const orderDateStr = formData.get('orderDate');
+            const hkTime = getPhilippineNow();
+            const todayZero = new Date(hkTime.getFullYear(), hkTime.getMonth(), hkTime.getDate());
+            
+            const [y, m, d] = orderDateStr.split('-').map(Number);
+            const selectedDate = new Date(y, m - 1, d);
+            const diffDays = Math.round((selectedDate - todayZero) / (1000 * 60 * 60 * 24));
+
+            let isShortLeadTime = false;
+            if (hkTime.getHours() < 14 && diffDays === 1) {
+                isShortLeadTime = true;
+            } else if (hkTime.getHours() >= 14 && (diffDays === 1 || diffDays === 2)) {
+                isShortLeadTime = true;
+            }
+
+            // --- RULE 4: ASSISTED DELIVERY SERVICE ---
+            const orderType = formData.get('orderType');
+            const isDeliveryOrder = (orderType === 'Delivery');
+
+            if (orderType === 'Pick Up' && !formData.get('pickupLocation')) {
+                alert("Please select a pick-up branch.");
+                const pickupEl = document.getElementById('pickupSelect');
+                if (pickupEl) pickupEl.focus();
+                return;
+            }
+
+            // --- RULE 5: INTERNATIONAL CONTACT NUMBER ---
+            const customerMobile = formData.get('customerMobile') || '';
+            const isInternationalMobile = !isPhilippineNumber(customerMobile);
+
+            state.isSubmitting = true;
+            document.getElementById('loadingText').innerText = "Checking Availability...";
+            document.getElementById('loadingOverlay').classList.remove('hidden');
+
+            // --- RULE 6: GOOGLE SHEET INVENTORY CHECK ---
+            const isSheetFullyBooked = await checkGoogleSheetStock(orderDateStr, orderedProductNames);
+
+            // --- COMPILE CONFIRMATION REASONS ---
+            let confirmReasons = [];
+            if (hasRestrictedProduct) confirmReasons.push("Restricted Product (Strawberry / Banoffee / Apple Crumb / Mango Walnut Torte / Bread & Pastry)");
+            
+            // Check per-product volume limits
+            Object.entries(productQtyTotals).forEach(([prodName, totalQty]) => {
+                const limit = productAutoConfirmLimits[prodName];
+                if (limit !== undefined && totalQty > limit) {
+                    confirmReasons.push(`Exceeds max ${limit} for ${prodName} (${totalQty})`);
+                }
+            });
+
+            if (isShortLeadTime) confirmReasons.push("Short Lead Time");
+            if (isDeliveryOrder) confirmReasons.push("Assisted Delivery Service");
+            if (isInternationalMobile) confirmReasons.push(`International Contact Number (${customerMobile})`);
+            if (isSheetFullyBooked) confirmReasons.push(`Fully Booked / Low Stock on ${orderDateStr} (Google Sheet)`);
+
+            const isConfirmFlow = confirmReasons.length > 0;
+            state.isConfirmFlow = isConfirmFlow;
+            state.confirmReasons = confirmReasons;
+            state.totalAmount = totalAmount;
+
+            const orderNum = getOrderNumber();
+            const isGift = formData.get('isGift') === 'on';
+
+            let emailLocationText = "";
+            if (orderType === 'Pick Up') {
+                emailLocationText = `Pick Up @ ${formData.get('pickupLocation')}`;
+            } else {
+                emailLocationText = `Delivery to: ${formData.get('deliveryAddress')}, ${formData.get('deliveryCity')}`;
+                if (formData.get('landmark')) {
+                    emailLocationText += ` (Landmark: ${formData.get('landmark')})`;
+                }
+            }
+
+            const paymentStatusNote = isConfirmFlow 
+                ? `Confirm First (${confirmReasons.join('; ')})` 
+                : `Auto-Pay Eligible (Proceeding to BDO Unibank Screen)`;
+
+            const fullFormattedSummary = [
+                `ORDER REFERENCE: #${orderNum}`,
+                `STATUS: ${paymentStatusNote}`,
+                `----------------------------------------`,
+                `CUSTOMER DETAILS`,
+                `Name: ${formData.get('customerName')}`,
+                `Mobile: ${customerMobile}`,
+                `Email: ${formData.get('customerEmail')}`,
+                `----------------------------------------`,
+                `FULFILLMENT DETAILS`,
+                `Type: ${orderType}`,
+                `Location: ${emailLocationText}`,
+                `Date & Time: ${orderDateStr} @ ${formData.get('orderTime')}`,
+                `Is Gift: ${isGift ? "Yes" : "No"}`,
+                isGift ? `Recipient: ${formData.get('recipientName')} (${formData.get('recipientMobile')})` : null,
+                isGift ? `Dedication: ${formData.get('dedication')}` : null,
+                `----------------------------------------`,
+                `ORDER ITEMS`,
+                itemsSummary.join('\n'),
+                `----------------------------------------`,
+                `TOTAL AMOUNT: ₱ ${totalAmount.toLocaleString(undefined, { minimumFractionDigits: 2 })}`,
+                `PROOF OF PAYMENT: ${isConfirmFlow ? "N/A (Pending Team Confirmation)" : "Awaiting / Attached"}`
+            ].filter(Boolean).join('\n');
+
+            const templateParams = {
+                name: formData.get('customerName'),
+                email: formData.get('customerEmail'),
+                title: `Purple Oven Order #${orderNum} - ${formData.get('customerName')}`,
+                message: fullFormattedSummary,
+
+                order_number: orderNum,
+                customer_name: formData.get('customerName'),
+                customer_mobile: customerMobile,
+                customer_email: formData.get('customerEmail'),
+                order_type: orderType,
+                location_details: emailLocationText,
+                order_date: orderDateStr,
+                order_time: formData.get('orderTime'),
+                is_gift: isGift ? "Yes" : "No",
+                recipient_name: isGift ? formData.get('recipientName') : "N/A",
+                recipient_mobile: isGift ? formData.get('recipientMobile') : "N/A",
+                dedication: isGift ? formData.get('dedication') : "N/A",
+                order_items: itemsSummary.join('\n') + `\n\nPAYMENT ROUTING: ${paymentStatusNote}`,
+                total_amount: `₱ ${totalAmount.toLocaleString(undefined, { minimumFractionDigits: 2 })}`,
+                proof_of_payment: isConfirmFlow ? "N/A (Pending Team Confirmation)" : "Awaiting Customer Payment Upload"
+            };
+
+            state.pendingOrderData = {
+                orderNum,
+                customerName: formData.get('customerName'),
+                customerEmail: formData.get('customerEmail'),
+                totalFormatted: `₱ ${totalAmount.toLocaleString(undefined, { minimumFractionDigits: 2 })}`,
+                templateParams
+            };
+
+            if (isConfirmFlow) {
+                document.getElementById('loadingText').innerText = "Sending Order Request...";
+                sendOrderEmail(templateParams, () => {
+                    state.lastOrderDetails = {
+                        orderNum,
+                        email: formData.get('customerEmail'),
+                        isConfirmFlow: true
+                    };
+                    state.isSubmitting = false;
+                    state.view = 'success';
+                    render();
+                });
+            } else {
+                state.isSubmitting = false;
+                document.getElementById('loadingOverlay').classList.add('hidden');
+                state.view = 'payment';
+                render();
+            }
+        }
+
+        function sendOrderEmail(templateParams, onSuccess) {
+            if(window.emailjs) {
+                emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
+                    .then(() => {
+                        onSuccess();
+                    })
+                    .catch((error) => {
+                        console.error('EmailJS Error:', error);
+                        state.isSubmitting = false;
+                        const overlay = document.getElementById('loadingOverlay');
+                        if (overlay) overlay.classList.add('hidden');
+                        alert("There was an issue sending your order notification. Please try again or call us at +632 8631 4221.");
+                    });
+            } else {
+                onSuccess();
+            }
+        }
+
+        // --- PAYMENT VIEW (BDO UNIBANK) ---
+        function renderPayment() {
+            const data = state.pendingOrderData;
+            if (!data) {
+                state.view = 'order_form';
+                return renderOrderForm();
+            }
+
+            return `
+                <div class="w-full max-w-2xl animate-fadeIn p-6 sm:p-10 bg-white rounded-2xl shadow-2xl border border-gray-200">
+                    <div class="flex justify-center mb-6"><img src="${PO_LOGO_URL}" alt="Logo" class="h-16 w-auto"></div>
+                    
+                    <div class="text-center mb-6">
+                        <span class="inline-block px-3 py-1 bg-green-100 text-green-800 text-xs font-bold rounded-full uppercase tracking-wide mb-2">Available for Immediate Processing</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">Complete Your Payment</h2>
+                        <p class="text-sm text-gray-500 mt-1">Order Reference: <span class="font-bold text-purple-oven">#${data.orderNum}</span></p>
+                    </div>
+
+                    <div class="bg-purple-50 border border-purple-200 rounded-xl p-6 mb-6 text-center">
+                        <p class="text-xs uppercase tracking-wider font-bold text-purple-800 mb-1">Total Amount Due</p>
+                        <p class="text-4xl font-extrabold text-purple-oven">${data.totalFormatted}</p>
+                    </div>
+
+                    <!-- BDO Bank Transfer Details -->
+                    <div class="bg-blue-900 text-white rounded-xl p-6 mb-6 shadow-md">
+                        <div class="flex items-center justify-between border-b border-blue-700 pb-3 mb-4">
+                            <div>
+                                <p class="text-xs text-blue-200 uppercase font-semibold">Bank Transfer / Online Banking</p>
+                                <h3 class="text-xl font-bold tracking-wide">BDO Unibank</h3>
+                            </div>
+                            <span class="bg-yellow-400 text-blue-950 font-black px-3 py-1 rounded text-sm">BDO</span>
+                        </div>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-blue-200">Account Name:</span>
+                                <span class="font-bold">Anyone Can Cook Inc</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-blue-200">Account Number:</span>
+                                <span class="font-mono font-bold text-base bg-blue-950 px-3 py-1 rounded">0110-9800-3452</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="paymentForm" onsubmit="submitPaymentProof(event)" class="space-y-6">
+                        <div id="paymentHiddenFields"></div>
+                        <div class="border-2 border-dashed border-gray-300 rounded-xl p-6 text-center hover:border-purple-500 transition-colors bg-gray-50">
+                            <label for="proofFile" class="cursor-pointer block">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 mx-auto text-purple-oven mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+                                <span class="block font-bold text-gray-800 mb-1">Upload Proof of Payment *</span>
+                                <span class="block text-xs text-gray-500 mb-3">Screenshot or photo of your BDO / InstaPay / PESONet receipt (JPG / PNG)</span>
+                                <input type="file" id="proofFile" name="proof_of_payment" accept="image/*" required class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-purple-100 file:text-purple-700 hover:file:bg-purple-200 cursor-pointer">
+                            </label>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-3 justify-between items-center pt-2">
+                            <button type="button" onclick="showOrder()" class="w-full sm:w-auto px-6 py-3 text-sm font-medium text-gray-700 border border-gray-300 rounded-full hover:bg-gray-100 transition">← Back to Order Form</button>
+                            <button type="submit" id="submitPaymentBtn" class="w-full sm:w-auto px-8 py-3 bg-purple-oven text-white font-bold text-base rounded-full hover:bg-indigo-800 transition shadow-lg">Submit Proof of Payment</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="loadingOverlay" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center">
+                    <div class="bg-white p-8 rounded-2xl flex flex-col items-center">
+                        <div class="spinner border-purple-600 border-t-transparent w-10 h-10 mb-4"></div>
+                        <p class="font-bold">Submitting Order & Receipt...</p>
+                        <p class="text-xs text-gray-500 mt-2">Please wait.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        window.submitPaymentProof = function(e) {
+            e.preventDefault();
+            if (state.isSubmitting) return;
+
+            const fileInput = document.getElementById('proofFile');
+            if (!fileInput || !fileInput.files.length) {
+                alert("Please attach your proof of payment screenshot.");
+                return;
+            }
+
+            const originalFile = fileInput.files[0];
+            if (originalFile.size > 10 * 1024 * 1024) {
+                alert("Your receipt file is over 10 MB. Please upload a smaller screenshot or photo.");
+                return;
+            }
+
+            state.isSubmitting = true;
+            document.getElementById('loadingOverlay').classList.remove('hidden');
+
+            compressImageForEmailJS(originalFile, 38 * 1024).then((compressedFile) => {
+                try {
+                    const dt = new DataTransfer();
+                    dt.items.add(compressedFile);
+                    fileInput.files = dt.files;
+                } catch (dtErr) {
+                    console.warn("DataTransfer fallback:", dtErr);
+                }
+
+                const data = state.pendingOrderData;
+                const receiptNote = `Attached (${originalFile.name})`;
+                const updatedParams = {
+                    ...data.templateParams,
+                    proof_of_payment: receiptNote,
+                    message: data.templateParams.message.replace(
+                        "PROOF OF PAYMENT: Awaiting / Attached",
+                        `PROOF OF PAYMENT: ${receiptNote}`
+                    )
+                };
+
+                const hiddenContainer = document.getElementById('paymentHiddenFields');
+                hiddenContainer.innerHTML = '';
+                Object.entries(updatedParams).forEach(([key, val]) => {
+                    if (key === 'proof_of_payment') return;
+                    const input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.name = key;
+                    input.value = val ?? '';
+                    hiddenContainer.appendChild(input);
+                });
+
+                const onComplete = () => {
+                    state.lastOrderDetails = {
+                        orderNum: data.orderNum,
+                        email: data.customerEmail,
+                        isConfirmFlow: false
+                    };
+                    state.isSubmitting = false;
+                    state.view = 'success';
+                    render();
+                };
+
+                if (window.emailjs) {
+                    emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, e.target)
+                        .then(() => {
+                            onComplete();
+                        })
+                        .catch((err) => {
+                            console.error("EmailJS sendForm failed:", err);
+                            state.isSubmitting = false;
+                            document.getElementById('loadingOverlay').classList.add('hidden');
+                            alert("Could not upload receipt (" + (err?.text || "check EmailJS Attachment settings") + "). Please try a smaller JPG/PNG file.");
+                        });
+                } else {
+                    onComplete();
+                }
+            });
+        };
+
+        function compressImageForEmailJS(file, maxBytes) {
+            return new Promise((resolve) => {
+                if (!file.type.startsWith('image/') || file.size <= maxBytes) {
+                    resolve(file);
+                    return;
+                }
+                const img = new Image();
+                const reader = new FileReader();
+                reader.onload = (ev) => { img.src = ev.target.result; };
+                img.onerror = () => resolve(file);
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    let maxDim = 900;
+                    let quality = 0.72;
+
+                    const attempt = () => {
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxDim || h > maxDim) {
+                            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+                        }
+                        canvas.width = w;
+                        canvas.height = h;
+                        ctx.clearRect(0, 0, w, h);
+                        ctx.drawImage(img, 0, 0, w, h);
+
+                        canvas.toBlob((blob) => {
+                            if (!blob) { resolve(file); return; }
+                            if (blob.size <= maxBytes || (maxDim <= 400 && quality <= 0.35)) {
+                                const newName = file.name.replace(/\.[^.]+$/, '') + '.jpg';
+                                resolve(new File([blob], newName, { type: 'image/jpeg', lastModified: Date.now() }));
+                            } else {
+                                if (quality > 0.45) quality -= 0.12;
+                                else maxDim = Math.round(maxDim * 0.75);
+                                attempt();
+                            }
+                        }, 'image/jpeg', quality);
+                    };
+                    attempt();
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function renderSuccess() {
+            const details = state.lastOrderDetails || { orderNum: getOrderNumber(), email: '', isConfirmFlow: true };
+            
+            const headline = details.isConfirmFlow 
+                ? "Order Request Received!" 
+                : "Order & Payment Submitted!";
+                
+            const subMessage = details.isConfirmFlow
+                ? "Our team is reviewing your order details and stock availability. <strong>Expect a call or message from us before 6:00 PM</strong> to confirm your order and provide payment instructions."
+                : "Thank you! We have received your order and proof of payment. Our team will verify your transfer and prepare your freshly baked items.";
+
+            return `
+                <div class="text-center animate-fadeIn p-8 sm:p-12 max-w-xl bg-white rounded-2xl shadow-2xl border border-purple-100">
+                    <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                    </div>
+                    <h2 class="text-3xl font-bold text-gray-900 mb-2">${headline}</h2>
+                    <p class="text-sm text-gray-500 mb-6">Order Reference: <span class="font-bold text-purple-oven">#${details.orderNum}</span></p>
+                    
+                    <div class="bg-purple-50 border border-purple-100 rounded-xl p-5 mb-8 text-sm text-gray-700 leading-relaxed">
+                        ${subMessage}
+                    </div>
+
+                    <button onclick="showLanding()" class="px-8 py-3 font-semibold text-white rounded-full bg-purple-oven hover:bg-indigo-700 transition shadow-md">
+                        Return to Home
+                    </button>
+                </div>
+            `;
+        }
+
+        // Initialize App & Sync Live Internet Time
+        syncInternetPhilippineTime();
+        render();
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purple Oven</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    
+    <!-- Flatpickr (Date Picker) CSS & JS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+    <!-- REQUIRED: EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+    <style>
+        :root { --purple-oven: #5D3FD3; }
+        body { font-family: 'Inter', sans-serif; background-color: white; min-height: 100vh; display: flex; flex-direction: column; }
+        .main-content { flex-grow: 1; }
+        .text-purple-oven { color: var(--purple-oven); }
+        .bg-purple-oven { background-color: var(--purple-oven); }
+        .menu-scroll::-webkit-scrollbar { width: 8px; }
+        .menu-scroll::-webkit-scrollbar-thumb { background-color: #e0e0e0; border-radius: 4px; }
+        .form-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 1rem; }
+        @media (min-width: 640px) { .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        .animate-fadeIn { animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        details[open] > summary .summary-icon { transform: rotate(180deg); }
+        .summary-icon { transition: transform 0.3s ease; }
+        .notice-box { background-color: #FAF5FF; border: 1px solid #E9D5FF; border-radius: 0.75rem; }
+        .spinner { border: 3px solid rgba(255,255,255,0.3); border-radius: 50%; border-top: 3px solid white; width: 20px; height: 20px; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        input[type="checkbox"]:checked { background-color: var(--purple-oven); border-color: var(--purple-oven); }
+        details summary { list-style: none; }
+        details summary::-webkit-details-marker { display: none; }
+        .flatpickr-day.selected { background: #5D3FD3 !important; border-color: #5D3FD3 !important; }
+        .flatpickr-day.disabled, .flatpickr-day.disabled:hover { color: #ccc; background: transparent; border-color: transparent; cursor: default; }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div id="app" class="main-content flex flex-col items-center p-4 sm:p-8">
+        <!-- Content injected by JS -->
+    </div>
+
+    <footer class="bg-gray-100 py-10 px-4 w-full border-t border-gray-200">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row gap-10">
+                <div class="md:w-2/3">
+                    <h3 class="text-xl font-bold mb-6 text-purple-oven flex items-center gap-2">
+                        Locations & Hours
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 text-sm lg:pr-8">
+                        <div class="sm:col-span-2">
+                            <p class="font-bold text-gray-800 mb-2 border-b border-gray-300 pb-1">Metro Manila</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div class="space-y-3">
+                                    <p class="text-xs font-bold text-gray-500 mb-1 border-b border-gray-100 pb-1">8AM – 9PM</p>
+                                    <div>
+                                        <p class="font-semibold text-purple-oven">Pasig</p>
+                                        <p class="text-xs text-gray-600 pl-2"><a href="https://www.google.com/maps/search/Purple+Oven+Portico" target="_blank" class="hover:text-purple-oven hover:underline">- Portico</a></p>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-purple-oven">Makati</p>
+                                        <p class="text-xs text-gray-600 pl-2"><a href="https://www.google.com/maps/search/Purple+Oven+San+Antonio+Plaza+Arcade" target="_blank" class="hover:text-purple-oven hover:underline">- San Antonio Plaza Arcade</a></p>
+                                        <p class="text-xs text-gray-600 pl-2"><a href="https://www.google.com/maps/search/Purple+Oven+Legaspi+Street" target="_blank" class="hover:text-purple-oven hover:underline">- Legaspi Street</a></p>
+                                        <p class="text-xs text-gray-600 pl-2"><a href="https://www.google.com/maps/search/Purple+Oven+Sacred+Heart+Street" target="_blank" class="hover:text-purple-oven hover:underline">- Sacred Heart Street</a></p>
+                                    </div>
+                                </div>
+                                <div class="space-y-3">
+                                    <p class="text-xs font-bold text-gray-500 mb-1 border-b border-gray-100 pb-1 sm:hidden">8AM – 9PM</p>
+                                    <p class="text-xs font-bold text-transparent mb-1 border-b border-gray-100 pb-1 hidden sm:block">-</p>
+                                    <div>
+                                        <p class="font-semibold text-purple-oven">Quezon City</p>
+                                        <p class="text-xs text-gray-600 pl-2"><a href="https://www.google.com/maps/search/Purple+Oven+Temple+Drive" target="_blank" class="hover:text-purple-oven hover:underline">- Temple Drive</a></p>
+                                        <p class="text-xs text-gray-600 pl-2"><a href="https://www.google.com/maps/search/Purple+Oven+Scout+Rallos" target="_blank" class="hover:text-purple-oven hover:underline">- Scout Rallos</a></p>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-purple-oven">Alabang</p>
+                                        <p class="text-xs text-gray-600 pl-2"><a href="https://www.google.com/maps/search/Purple+Oven+Alabang+Town+Center" target="_blank" class="hover:text-purple-oven hover:underline">- Alabang Town Center</a></p>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-purple-oven">San Juan</p>
+                                        <p class="text-xs text-gray-600 pl-2"><a href="https://www.google.com/maps/search/Purple+Oven+Santolan+Town+Plaza" target="_blank" class="hover:text-purple-oven hover:underline">- Santolan Town Plaza</a></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-xs text-gray-500 italic mt-4">
+                                <a href="https://www.google.com/maps/search/Purple+Oven+Metro+Manila+Laguna" target="_blank" class="hover:underline hover:text-purple-oven transition-colors flex items-center gap-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                                    Check Google Maps for exact branch locations.
+                                </a>
+                            </p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-gray-800 mb-2 border-b border-gray-300 pb-1">Laguna</p>
+                            <div class="space-y-3">
+                                <div class="mb-1 border-b border-gray-100 pb-1 space-y-0.5">
+                                    <p class="text-xs font-bold text-gray-500">9AM – 9PM</p>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-purple-oven"><a href="https://www.google.com/maps/search/Purple+Oven+Santa+Rosa" target="_blank" class="hover:text-purple-oven hover:underline">Santa Rosa</a></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:w-1/3 md:border-l md:border-gray-300 md:pl-10">
+                    <h3 class="text-xl font-bold mb-6 text-purple-oven flex items-center gap-2">Contact Us</h3>
+                    <p class="text-sm text-gray-500 mb-6 font-medium">9AM to 6PM</p>
+                    <div class="space-y-4">
+                         <div class="flex flex-col">
+                            <span class="text-xs text-gray-500 uppercase tracking-wide font-semibold mb-1">Landline</span>
+                            <a href="tel:+63286314221" class="text-lg text-purple-oven font-bold hover:bg-purple-50 p-2 rounded-full transition-colors inline-block border border-transparent hover:border-purple-100 px-4">+632 8631 4221</a>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-xs text-gray-500 uppercase tracking-wide font-semibold mb-1">Viber / Mobile</span>
+                            <a href="tel:+639177103227" class="text-lg text-purple-oven font-bold hover:bg-purple-50 p-2 rounded-full transition-colors inline-block border border-transparent hover:border-purple-100 px-4">+63917 710 3227</a>
+                        </div>
+                        <div class="flex flex-col pt-2">
+                            <span class="text-xs text-gray-500 uppercase tracking-wide font-semibold mb-1 px-4">Email</span>
+                            <a href="mailto:orderonline@purpleoven.com.ph" class="text-base text-gray-700 font-medium hover:text-purple-oven break-all hover:underline px-4">orderonline@purpleoven.com.ph</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-10 flex flex-col items-center gap-4 text-center text-xs text-gray-500 border-t pt-6">
+                <p>© 2025 Purple Oven. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="text/javascript">
+        // --- Constants ---
+        const PO_LOGO_URL = "purple_oven.png";
+        const EMAILJS_PUBLIC_KEY = "zipf8D6huE9iUliyx";
+        const EMAILJS_SERVICE_ID = "service_ovc10mr";
+        const EMAILJS_TEMPLATE_ID = "template_99fgo0t";
+
+        // RULE 6: PUBLISHED GOOGLE SHEET CSV URL
+        const INVENTORY_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTjmAz8ProN0sukp_ConAxTxf8pZW9KhiAB8FX-hFPsI-prS4VBpmWCY461VlmEeiWQTYTpL_JbpCU4/pub?gid=0&single=true&output=csv"; 
+
+        if(window.emailjs) emailjs.init(EMAILJS_PUBLIC_KEY);
+
+        // --- App State ---
+        let state = {
+            view: 'landing', // landing, menu, order_form, payment, success
+            isSubmitting: false,
+            isConfirmFlow: false,
+            confirmReasons: [],
+            lastOrderDetails: null,
+            pendingOrderData: null,
+            totalAmount: 0
+        };
+
+        // --- LIVE INTERNET PHILIPPINE TIME (UTC+8) SYNC ---
+        // Stores millisecond offset between true internet PH time and the device clock
+        let phTimeOffsetMs = 0;
+
+        async function syncInternetPhilippineTime() {
+            const endpoints = [
+                {
+                    url: "https://timeapi.io/api/Time/current/zone?timeZone=Asia/Manila",
+                    parse: (data) => data && data.dateTime ? new Date(data.dateTime + "+08:00").getTime() : NaN
+                },
+                {
+                    url: "https://worldtimeapi.org/api/timezone/Asia/Manila",
+                    parse: (data) => data && data.datetime ? new Date(data.datetime).getTime() : NaN
+                }
+            ];
+
+            for (const ep of endpoints) {
+                try {
+                    const res = await fetch(ep.url, { cache: 'no-store' });
+                    if (!res.ok) continue;
+                    const data = await res.json();
+                    const serverMs = ep.parse(data);
+                    if (!isNaN(serverMs)) {
+                        phTimeOffsetMs = serverMs - Date.now();
+                        console.log("Synced with live Philippine Time (offset ms):", phTimeOffsetMs);
+                        if (state.view === 'order_form' && document.getElementById('datePicker')) {
+                            initDatePicker();
+                        }
+                        return;
+                    }
+                } catch (err) {
+                    console.warn("Time API fallback:", ep.url, err);
+                }
+            }
+        }
+
+        function getPhilippineNow() {
+            const correctedNowMs = Date.now() + phTimeOffsetMs;
+            const now = new Date(correctedNowMs);
+            const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+            return new Date(utc + (3600000 * 8));
+        }
+
+        function getOrderNumber() {
+            const hkTime = getPhilippineNow();
+            const year = hkTime.getFullYear();
+            const month = String(hkTime.getMonth() + 1).padStart(2, '0');
+            const day = String(hkTime.getDate()).padStart(2, '0');
+            const hours = String(hkTime.getHours()).padStart(2, '0');
+            const minutes = String(hkTime.getMinutes()).padStart(2, '0');
+            const seconds = String(hkTime.getSeconds()).padStart(2, '0');
+            const ms = String(hkTime.getMilliseconds()).padStart(3, '0').substring(0, 2);
+            return `${year}${month}${day}-${hours}${minutes}${seconds}${ms}`;
+        }
+
+        // --- ASSORTED POOLS DEFINITION ---
+        const assortedPool = [
+            { name: "Little Carrot Cake", price: 220 },
+            { name: "Chocolate Lava Cake", price: 220 },
+            { name: "Little Banoffee Pie", price: 220 },
+            { name: "Little Apple Crumb Pie", price: 250 },
+            { name: "Little Pecan Pie", price: 250 }
+        ];
+
+        const cookiePool = [
+            { name: "Reese's Peanut Butter Chip Cookie", price: 105 },
+            { name: "Chocolate Macadamia Cookie", price: 105 },
+            { name: "White Chocolate Cashew Cookie", price: 105 },
+            { name: "Chocolate Dipped Cookie", price: 105 },
+            { name: "Double Chocolate Chip Cookie", price: 105 },
+            { name: "White Chunk Chocolate Cookie", price: 105 },
+            { name: "Oatmeal Raisin Cookie", price: 105 }
+        ];
+
+        // --- MENU DATA ---
+        const purpleOvenMenuData = [
+            {
+                category: "Cakes",
+                subCategories: [
+                    { name: "Light Cakes (8 In)", items: [
+                        { name: "Honeycomb Crunch Cake - whole", price: 1280 }, 
+                        { name: "Pistachio Stardust - whole", price: 1280 }, 
+                        { name: "Chocolate Honeycomb Crunch Cake - whole", price: 1280 }, 
+                        { name: "Strawberry Kisses - whole", price: 1350 }
+                    ] },
+                    { name: "Cakes with Nutty Layers (8 In)", items: [
+                        { name: "Classic Sans Rival - whole", price: 1230 }, 
+                        { name: "Dark Mocha Sans Rival - whole", price: 1350 }, 
+                        { name: "White Chocolate Sans Rival - whole", price: 1350 }, 
+                        { name: "Rustic Chocolate Torte - whole", price: 1350 }, 
+                        { name: "Merry Cherry Torte - whole", price: 1350 }, 
+                        { name: "Mango Walnut Torte - whole", price: 1350 }, 
+                        { name: "Lemon Torte - whole", price: 1350 }
+                    ] },
+                    { name: "Chocolate Cakes (8 In)", items: [
+                        { name: "Grandma’s Chocolate Cake - whole", price: 1100 }, 
+                        { name: "Chocolate Dome Cake - whole", price: 1100 }, 
+                        { name: "Chocolate Campfire - whole", price: 1250 }, 
+                        { name: "Classic Chocolate Cake - whole", price: 1050 }, 
+                        { name: "Caramel Sauce", price: 240 }
+                    ] },
+                    { name: "Cheesecakes (8 In)", items: [
+                        { name: "New York Cheesecake - whole", price: 1560 }, 
+                        { name: "Blueberry Cheesecake - whole", price: 1560 }, 
+                        { name: "Oreo Cheesecake - whole", price: 1560 }
+                    ] },
+                    { name: "Tub Desserts (8x14 In)", items: [
+                        { name: "Tiramisu - whole", price: 1800 }, 
+                        { name: "Strawberries and Cream - whole", price: 1800 }
+                    ] },
+                    { name: "Pies (9 In)", items: [
+                        { name: "Apple Crumb Pie - whole", price: 1180 }, 
+                        { name: "Banoffee Pie - whole", price: 1180 }
+                    ] },
+                    { name: "Little Cakes and Pies", items: [
+                        { name: "Little Carrot Cake - pc", price: 220 }, 
+                        { name: "Chocolate Lava Cake - pc", price: 220 }, 
+                        { name: "Little Banoffee Pie - pc", price: 220 }, 
+                        { name: "Little Apple Crumb Pie - pc", price: 250 }, 
+                        { name: "Little Pecan Pie - pc", price: 250 },
+                        { name: "Assorted Little Cakes/Pies - box of 6", price: 1320, type: "assorted_box_6" }
+                    ] }
+                ]
+            },
+            {
+                category: "Bars",
+                subCategories: [{ name: "", items: [
+                    { name: "Mango Bars Half - 16pc", price: 510 }, { name: "Mango Bars Whole - 32pc", price: 960 }, 
+                    { name: "Lemon Bars Half - 16pc", price: 510 }, { name: "Lemon Bars Whole - 32pc", price: 960 }, 
+                    { name: "Double Chocolate Brownies Half - 16pc", price: 510 }, { name: "Double Chocolate Brownies Whole - 32pc", price: 960 }, 
+                    { name: "Fudge Brownies Half - 16pc", price: 510 }, { name: "Fudge Brownies Whole - 32pc", price: 960 }, 
+                    { name: "Food for the Gods Half - 16pc", price: 510 }, { name: "Food for the Gods Whole - 32pc", price: 960 }, 
+                    { name: "Chocolate Revel Bars Half - 16pc", price: 510 }, { name: "Chocolate Revel Bars Whole - 32pc", price: 960 }
+                ] }]
+            },
+            {
+                category: "Cookies",
+                subCategories: [{ name: "", items: [
+                    { name: "Reese's Peanut Butter Chip Cookie - pc", price: 105 },
+                    { name: "Chocolate Macadamia Cookie - pc", price: 105 }, 
+                    { name: "White Chocolate Cashew Cookie - pc", price: 105 }, 
+                    { name: "Chocolate Dipped Cookie - pc", price: 105 }, 
+                    { name: "Double Chocolate Chip Cookie - pc", price: 105 }, 
+                    { name: "White Chunk Chocolate Cookie - pc", price: 105 }, 
+                    { name: "Oatmeal Raisin Cookie - pc", price: 105 }, 
+                    { name: "Assorted Cookies - box of 6", price: 630, type: "assorted_cookie_6" },
+                    { name: "Assorted Cookies - box of 8", price: 840, type: "assorted_cookie_8" },
+                    { name: "Chocolate Crinkles - box of 12", price: 510 }
+                ] }]
+            },
+            {
+                category: "Loaves",
+                subCategories: [{ name: "", items: [
+                    { name: "Banana Loaf - loaf", price: 510 }, { name: "Carrot Walnut Loaf - loaf", price: 510 }, 
+                    { name: "Orange Almond Loaf - loaf", price: 550 }, { name: "Pistachio Lime Loaf - loaf", price: 550 }, 
+                    { name: "Chocolate Banana Walnut Loaf - loaf", price: 550 }
+                ] }]
+            },
+            {
+                category: "Snack Packs",
+                subCategories: [{ name: "", items: [
+                    { name: "Chocolate Carousel - pack", price: 270 }, { name: "Purple Crumble - pack", price: 240 }
+                ] }]
+            },
+            {
+                category: "Bread and Pastries",
+                subCategories: [
+                    { name: "QUICHES (PC/BOX OF 6)", items: [{ name: "Broccoli and Cheese Quiche - pc", price: 150 }, { name: "Quiche Lorraine - pc", price: 150 }] },
+                    { name: "FLAKY PASTRIES (PC/BOX OF 6)", items: [
+                        { name: "Chicken Curry Turnover - pc", price: 125 }, { name: "Chili con Carne Turnover - pc", price: 125 }, 
+                        { name: "Chorizo Roll - pc", price: 125 }, { name: "Sausage Puff - pc", price: 125 }, 
+                        { name: "Spinach Danish - pc", price: 125 }, { name: "Tuna Turnover - pc", price: 125 },
+                        { name: "Ham and Cheese Croissant - pc", price: 140 }
+                    ] },
+                    { name: "SOFT SAVORY BUNS (PC/BOX OF 6)", items: [
+                        { name: "Adobo Flakes Bun - pc", price: 105 }, { name: "Pork Asado Bun - pc", price: 105 }, 
+                        { name: "Corned Beef Bun - pc", price: 105 }, { name: "Tuna Bun - pc", price: 105 }, 
+                        { name: "Ham and Cheese Bun - pc", price: 105 }, { name: "Bacon and Egg Bun - pc", price: 105 }, { name: "Sausage Bun - pc", price: 105 }
+                    ] },
+                    { name: "SWEET BREADS (PC/BOX OF 6)", items: [
+                        { name: "Cheese Roll - pc", price: 100 }, { name: "Ensaymada - pc", price: 115 }, { name: "Soft Cinnamon Roll - pc", price: 115 },
+                        { name: "Chocolate Croissant - pc", price: 115 }
+                    ] },
+                    { name: "ARTISAN BREADS", items: [
+                        { name: "Butter Croissant - pc", price: 105 }, { name: "Cinnamon Raisin Pretzel - pc", price: 125 }, { name: "Parmesan Pretzel - pc", price: 125 }, 
+                        { name: "Sourdough - loaf", price: 270 }, { name: "Raisin Bread - loaf", price: 400 }
+                    ] }
+                ]
+            },
+            {
+                category: "Reusable Bag",
+                subCategories: [{ name: "", items: [{ name: "Large Bag - pc", price: 30 }, { name: "Small Bag - pc", price: 25 }] }]
+            }
+        ];
+
+        // Dec 19 - Dec 31 Limited Time Offer items for Little Cakes and Pies
+        const holidayLittleCakesItems = [
+            { name: "Little Carrot Cake - box of 6", price: 1260 },
+            { name: "Chocolate Lava Cake - box of 6", price: 1260 },
+            { name: "Little Pecan Pie - box of 6", price: 1430 }
+        ];
+
+        const pickUpLocations = ['Pasig - Portico', 'Makati - San Antonio Plaza Arcade', 'Makati - Legaspi Street', 'Makati - Sacred Heart Street', 'Quezon City - Temple Drive', 'Quezon City - Scout Rallos', 'Alabang - Alabang Town Center', 'San Juan - Santolan Town Plaza', 'Laguna - Santa Rosa'];
+        
+        const timeSlots = ['9 AM', '10 AM', '11 AM', '12 PM', '1 PM', '2 PM', '3 PM', '4 PM', '5 PM', '6 PM', '7 PM'];
+        const eveTimeSlots = ['9 AM', '10 AM', '11 AM', '12 PM', '1 PM', '2 PM', '3 PM', '4 PM'];
+
+        function isHolidayLimitedOfferDate(dateStr) {
+            if (!dateStr) return false;
+            const parts = dateStr.split('-');
+            if (parts.length !== 3) return false;
+            const month = parseInt(parts[1], 10);
+            const day = parseInt(parts[2], 10);
+            return month === 12 && day >= 19 && day <= 31;
+        }
+
+        function isEveEarlyCloseDate(dateStr) {
+            if (!dateStr) return false;
+            const parts = dateStr.split('-');
+            if (parts.length !== 3) return false;
+            const month = parseInt(parts[1], 10);
+            const day = parseInt(parts[2], 10);
+            return month === 12 && (day === 24 || day === 31);
+        }
+
+        // --- App Loop ---
+        function render() {
+            const root = document.getElementById('app');
+            if (state.view === 'landing') root.innerHTML = renderLanding();
+            else if (state.view === 'menu') root.innerHTML = renderMenu();
+            else if (state.view === 'order_form') renderOrderForm();
+            else if (state.view === 'payment') root.innerHTML = renderPayment();
+            else if (state.view === 'success') root.innerHTML = renderSuccess();
+            window.scrollTo(0,0);
+        }
+
+        window.showLanding = () => { state.view = 'landing'; render(); };
+        window.showMenu = () => { state.view = 'menu'; render(); };
+        window.showOrder = () => { state.view = 'order_form'; render(); };
+
+        function renderLanding() {
+            return `
+                <div class="text-center animate-fadeIn w-full max-w-2xl flex flex-col items-center">
+                    <img src="${PO_LOGO_URL}" alt="Purple Oven" class="mx-auto mb-6 h-auto max-h-[200px] w-auto">
+                    <p class="text-xl text-gray-600 mb-10 max-w-xl leading-relaxed">
+                        At Purple Oven, we bake all day everyday with real eggs, cream, and butter. 
+                        And we serve them while they’re at their best. 
+                        It makes us happy to have you bring home the freshest and finest products we can offer.
+                    </p>
+                    <button onclick="showMenu()" class="px-10 py-4 text-lg font-semibold text-white rounded-full bg-purple-oven hover:bg-indigo-700 transition shadow-lg transform hover:scale-105">
+                        See Our Menu
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderMenu() {
+            const menuFiles = Array.from({ length: 10 }, (_, i) => `PO_Menu-images-${i}.jpg`);
+            return `
+                <div class="w-full max-w-4xl animate-fadeIn p-4 sm:p-8 bg-white rounded-2xl shadow-2xl border border-purple-oven">
+                    <div class="flex justify-center mb-6"><img src="${PO_LOGO_URL}" alt="Logo" class="h-20 w-auto"></div>
+                    <div class="h-[70vh] border border-purple-oven rounded-xl overflow-y-auto menu-scroll bg-gray-50 p-2">
+                        ${menuFiles.map(f => `<img src="${f}" class="w-full mb-4 rounded-lg" onerror="this.style.display='none'">`).join('')}
+                    </div>
+                    <div class="mt-8 flex justify-between items-center">
+                        <button onclick="showLanding()" class="px-6 py-2 text-sm font-medium text-gray-700 border border-gray-300 rounded-full hover:bg-gray-100 transition">← Back to Home</button>
+                        <button onclick="showOrder()" class="px-8 py-2 font-semibold text-white rounded-full bg-purple-oven hover:bg-indigo-700 transition shadow-lg">Order Now</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderOrderForm() {
+            const phNow = getPhilippineNow();
+            const isDeliveryEnabled = !(phNow.getFullYear() === 2026 && phNow.getMonth() === 11 && phNow.getDate() <= 31);
+
+            const root = document.getElementById('app');
+            root.innerHTML = `
+                <div class="w-full max-w-4xl animate-fadeIn relative">
+                    <div class="flex justify-center mb-6"><img src="${PO_LOGO_URL}" alt="Logo" class="h-16 w-auto"></div>
+                    <div class="relative w-full mb-6 flex flex-col items-center">
+                        <button onclick="showMenu()" class="sm:absolute left-0 top-0 px-4 py-1 text-sm text-gray-700 border border-gray-300 rounded-full hover:bg-gray-100 transition mb-4 sm:mb-0">← Back to Menu</button>
+                        <h2 class="text-3xl font-normal text-gray-900">How to Order</h2>
+                    </div>
+                    <form id="orderForm" class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden relative">
+                        <div class="p-6 bg-gray-50 border-b">
+                            <h3 class="text-xl font-bold mb-4">Office Hours</h3>
+                            <p class="text-sm text-gray-600 mb-4">Our team is available to assist you with, receive, and facilitate your order daily from 9AM to 6PM.</p>
+                            
+                            <div class="space-y-4">
+                                <div class="bg-purple-100/50 p-4 rounded-lg border border-purple-200 shadow-inner">
+                                    <h4 class="font-bold text-purple-800">Option 1: Call Us</h4>
+                                    <div class="text-sm space-y-1 mt-2">
+                                        <p><span class="font-semibold text-gray-600">Landline:</span> <a href="tel:+63286314221" class="font-bold text-purple-700 hover:underline">+632 8631 4221</a></p>
+                                        <p><span class="font-semibold text-gray-600">Mobile / Viber:</span> <a href="tel:+639177103227" class="font-bold text-purple-700 hover:underline">+63917 710 3227</a></p>
+                                    </div>
+                                </div>
+                                <div class="bg-purple-100/50 p-4 rounded-lg border border-purple-200 shadow-inner">
+                                    <h4 class="font-bold text-purple-800">Option 2: Order Online</h4>
+                                    <p class="text-sm mt-1">For orders from tomorrow onwards.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 sm:p-10 space-y-8">
+                            
+                            <div id="holidayNotice" class="hidden mb-2 bg-purple-100 border border-purple-200 text-purple-800 p-4 rounded-lg text-sm flex gap-3 items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mt-0.5 flex-shrink-0 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                <div>
+                                    <strong class="block mb-1 text-base">Holiday Notice</strong>
+                                    We are currently closed today. Orders placed right now will be received and processed on our next working day. The earliest available date below has been adjusted automatically.
+                                </div>
+                            </div>
+
+                            <div class="space-y-4">
+                                <h3 class="font-bold border-b pb-2">Customer Details</h3>
+                                <div class="form-grid">
+                                    <input type="text" name="customerName" placeholder="Full Name *" required class="p-3 border rounded-lg focus:ring-2 focus:ring-purple-500">
+                                    <div>
+                                        <input type="tel" name="customerMobile" placeholder="Mobile Number (e.g. 09171234567) *" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-purple-500">
+                                        <p class="text-[11px] text-gray-500 mt-1 ml-1">* International numbers will be assisted by our team prior to payment.</p>
+                                    </div>
+                                    <input type="email" name="customerEmail" placeholder="Email Address *" required class="p-3 border rounded-lg focus:ring-2 focus:ring-purple-500">
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <h3 class="font-bold border-b pb-2">Delivery / Pick Up</h3>
+                                <div class="flex gap-6">
+                                    <label><input type="radio" name="orderType" value="Pick Up" checked class="h-5 w-5 text-purple-600"> Pick Up</label>
+                                    ${isDeliveryEnabled ? `
+                                    <label><input type="radio" name="orderType" value="Delivery" class="h-5 w-5 text-purple-600"> Delivery</label>
                                     <p class="text-[11px] text-gray-500 mt-1 ml-1">* Our assisted delivery services are fully booked for the season. We shall be ready to assist you in January 2027.</p>`}
                                 </div>
                                 <select id="pickupSelect" name="pickupLocation" required class="w-full p-3 border rounded-lg"><option value="" disabled selected>Select branch...</option>${pickUpLocations.map(l => `<option value="${l}">${l}</option>`).join('')}</select>

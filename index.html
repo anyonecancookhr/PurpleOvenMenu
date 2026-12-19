@@ -428,7 +428,8 @@
         }
 
         function renderOrderForm() {
-            const isDeliveryEnabled = true;
+            const phNow = getPhilippineNow();
+            const isDeliveryEnabled = !(phNow.getFullYear() === 2026 && phNow.getMonth() === 11 && phNow.getDate() <= 31);
 
             const root = document.getElementById('app');
             root.innerHTML = `
@@ -484,9 +485,9 @@
                                     <label><input type="radio" name="orderType" value="Pick Up" checked class="h-5 w-5 text-purple-600"> Pick Up</label>
                                     ${isDeliveryEnabled ? `
                                     <label><input type="radio" name="orderType" value="Delivery" class="h-5 w-5 text-purple-600"> Delivery</label>
-                                    ` : ''}
+                                    ` : `<span class="text-xs text-gray-500 font-medium self-center">(Our assisted delivery services are fully booked for the season. We shall be ready to assist you in January 2027.)</span>`}
                                 </div>
-                                <select id="pickupSelect" name="pickupLocation" class="w-full p-3 border rounded-lg"><option value="" disabled selected>Select branch...</option>${pickUpLocations.map(l => `<option value="${l}">${l}</option>`).join('')}</select>
+                                <select id="pickupSelect" name="pickupLocation" required class="w-full p-3 border rounded-lg"><option value="" disabled selected>Select branch...</option>${pickUpLocations.map(l => `<option value="${l}">${l}</option>`).join('')}</select>
                                 <div id="deliveryFields" class="hidden space-y-2">
                                     <select id="deliveryCity" name="deliveryCity" class="w-full p-3 border rounded-lg">
                                         <option value="" disabled selected>Select city...</option>
@@ -1311,6 +1312,13 @@
             // --- RULE 4: ASSISTED DELIVERY SERVICE ---
             const orderType = formData.get('orderType');
             const isDeliveryOrder = (orderType === 'Delivery');
+
+            if (orderType === 'Pick Up' && !formData.get('pickupLocation')) {
+                alert("Please select a pick-up branch.");
+                const pickupEl = document.getElementById('pickupSelect');
+                if (pickupEl) pickupEl.focus();
+                return;
+            }
 
             // --- RULE 5: INTERNATIONAL CONTACT NUMBER ---
             const customerMobile = formData.get('customerMobile') || '';
